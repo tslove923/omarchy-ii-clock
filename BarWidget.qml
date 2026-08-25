@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
+import Quickshell.Io
 import qs.Commons
 import qs.Ui
 import "IsoWeek.js" as IsoWeek
@@ -57,7 +57,7 @@ BarWidget {
       text: "•"
       color: root.bar ? root.bar.barForeground : Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Style.font.body
       opacity: 0.6
     }
 
@@ -66,7 +66,7 @@ BarWidget {
       text: root.dateText
       color: root.bar ? root.bar.barForeground : Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Style.font.body
       opacity: 0.85
     }
 
@@ -75,7 +75,7 @@ BarWidget {
       text: "•"
       color: root.bar ? root.bar.barForeground : Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Style.font.body
       opacity: 0.6
     }
 
@@ -84,7 +84,7 @@ BarWidget {
       text: root.weekText
       color: root.bar ? root.bar.barForeground : Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Style.font.body
       opacity: 0.85
     }
   }
@@ -101,7 +101,7 @@ BarWidget {
       text: root.timeText
       color: root.bar ? root.bar.barForeground : Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Style.font.body
     }
   }
 }
