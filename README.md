@@ -1,29 +1,56 @@
-# ii Clock (Omarchy bar-widget)
+# Omarchical Impulse — Clock
 
-Time / date / ISO work-week label for the Omarchy shell bar, styled after the
-[illogical-impulse](https://github.com/end-4/dots-hyprland) Quickshell
-config's `ClockWidget.qml` + `services/DateTime.qml`: `h:mm ap` time,
-followed by `ddd, MM/dd • WWnn`, joined with bullets. No popup or calendar —
-just the label, in the bar's own font. Defaults match `dots/illogical-impulse/config.json`'s `time` block from
-[tslove923/dots-hyprland](https://github.com/tslove923/dots-hyprland).
+The original Illogical Impulse clock in Omarchy: horizontal time/date, the
+original stacked vertical clock, and the original hover popup with full date,
+system uptime and up to five pending tasks from the shared ii profile.
 
-The ISO week math (`IsoWeek.js`) is ported from Omarchy's own
-`shell/plugins/panels/clock/Model.js` (`isoWeek`/`isoWeekLiteral`/`pad2`), so
-the `WWnn` label is computed the same way the built-in clock's format ring
-would.
+Plugin ID: `omarchical-impulse.clock`.
 
-## Install
+## Install and update
+
+Install [Omarchical Impulse Runtime](https://github.com/tslove923/omarchical-impulse-runtime)
+first. **Control Center is optional**; clock-only use does not take notification
+ownership or start quick settings or night light.
 
 ```sh
-omarchy plugin add https://github.com/tslove923/omarchy-ii-clock --enable
-omarchy-shell shell rescanPlugins
-omarchy bar move trevor.ii-clock --section center
+./bin/install
 ```
 
-## Settings
+This migrates `trevor.ii-clock` in place, preserving its bar section, index and
+inline settings (`format`, `dateFormat`, `showDate`). Otherwise it adds the clock
+to `centerEnd`. The upstream presentation has no ISO-week suffix. No unrelated
+bar settings, tasks or profile data are overwritten. The old checkout and a
+configuration backup remain available.
 
-| key          | default        | meaning                              |
-|--------------|----------------|---------------------------------------|
-| `format`     | `h:mm ap`      | Qt time format string                 |
-| `dateFormat` | `ddd, MM/dd`   | Qt date format string                 |
-| `showDate`   | `true`         | show the date + ISO week alongside the time |
+Run `./bin/install` again after pulling clock/runtime updates. It restarts both
+QML engines and verifies the running source identity; rescan alone is insufficient.
+`./bin/uninstall` removes only this clock and retains the runtime and other elements.
+
+## Behavior and architecture
+
+The Omarchy adapter reserves space and sends per-screen geometry/settings to the
+shared runtime. The upstream `ClockWidget.qml`, `VerticalClockWidget.qml` and
+`ClockWidgetPopup.qml` provide the actual UI. Minimal, hash-locked compatibility
+properties preserve per-widget formats and position the upstream popup next to
+the native surface on each bar edge. The popup uses original Todo and DateTime
+services, not generated sample content. Clock hover receives native pointer input;
+physical drag interactions remain unverified.
+
+The clock follows fullscreen/bar hiding, expires stale geometry, and swaps
+original renderers on orientation changes. Fonts and colors retain upstream ii's
+presentation. The vertical layout is wider internally than some narrow host bars;
+long custom date formats may extend beyond a narrow side-bar slot.
+
+## Verification
+
+```sh
+bash tests/wrapper-smoke.sh "$PWD" /path/to/omarchy/shell
+python3 ../omarchical-impulse-runtime/tests/verify-source.py
+python3 ../omarchical-impulse-runtime/tests/clock-smoke.py
+python3 ../omarchical-impulse-runtime/tests/clock-popup-smoke.py
+```
+
+Private profile/bus tests cover clock-only selection, existing notification-owner
+coexistence, repeated orientation changes, custom formats, popup edges, and actual
+surface hide/restore. Synthetic hover verifies popup construction without moving
+the user's pointer. Physical hover and multi-monitor hotplug are separate checks.

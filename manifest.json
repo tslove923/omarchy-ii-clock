@@ -1,28 +1,46 @@
 {
   "schemaVersion": 1,
-  "id": "trevor.ii-clock",
-  "name": "ii Clock",
+  "id": "omarchical-impulse.clock",
+  "name": "Omarchical Impulse \u2014 Clock",
   "version": "1.0.0",
   "author": "tslove923",
-  "license": "MIT",
-  "description": "Time · date · ISO week label styled after the illogical-impulse Quickshell bar's ClockWidget.",
-  "kinds": ["bar-widget"],
-  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "license": "GPL-3.0-only",
+  "description": "Original Illogical Impulse clock and date/uptime/tasks popup, hosted in the shared native runtime.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "ui/Bar.qml"
+  },
   "barWidget": {
-    "displayName": "ii Clock",
-    "description": "Time • date • ISO work-week label",
+    "displayName": "Omarchical Impulse Clock",
     "category": "Time",
     "allowMultiple": false,
-    "defaultSection": "center",
+    "defaultSection": "centerEnd",
     "defaults": {
       "format": "h:mm ap",
       "dateFormat": "ddd, MM/dd",
       "showDate": true
     },
     "schema": [
-      { "key": "format", "type": "text", "label": "Time format", "description": "Qt date/time format string for the clock, e.g. 'h:mm ap' or 'HH:mm'." },
-      { "key": "dateFormat", "type": "text", "label": "Date format", "description": "Qt date/time format string for the date, e.g. 'ddd, MM/dd'." },
-      { "key": "showDate", "type": "boolean", "label": "Show date and week", "description": "Show the date and ISO work-week alongside the time.", "defaultValue": true }
+      {
+        "key": "format",
+        "type": "text",
+        "label": "Time format",
+        "defaultValue": "h:mm ap"
+      },
+      {
+        "key": "dateFormat",
+        "type": "text",
+        "label": "Date format",
+        "defaultValue": "ddd, MM/dd"
+      },
+      {
+        "key": "showDate",
+        "type": "boolean",
+        "label": "Show date",
+        "defaultValue": true
+      }
     ]
   }
 }
